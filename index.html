@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة فقه المعاملات</title>
+<meta name="description" content="اختبارات تفاعلية وبطاقات استذكار بالعربية في فقه المعاملات: البيع والإجارة والرهن.">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f1e8;--c:#fff;--sub:#f8f6f0;--t:#1d2a26;--m:#586862;
+  --a:#176b55;--a-soft:#e6f2ee;--on:#fff;
+  --ok:#1f8a4c;--ok-bg:#eaf7ef;--mid:#b7791f;--mid-bg:#fef6e4;--no:#c0392b;--no-bg:#fdecea;
+  --l:#d9d3c2;--sh:0 4px 18px rgba(23,54,45,.06);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#121a18;--c:#1b2623;--sub:#22302c;--t:#e8efe9;--m:#9cb0a8;
+    --a:#4fbf9c;--a-soft:#1f3831;--on:#0d1513;
+    --ok:#59c983;--ok-bg:#1a3325;--mid:#f0b95a;--mid-bg:#382e1a;--no:#ff7b6b;--no-bg:#3a201e;
+    --l:#33433e;--sh:0 4px 18px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.85 "Dubai","Segoe UI",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:680px;margin:auto;padding:16px 14px 40px}
+header{text-align:center;margin:4px 0 12px}
+h1{font-size:24px;color:var(--a);margin:0 0 2px;letter-spacing:-.2px}
+.subtitle{font-size:13.5px;color:var(--m);margin:0}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 14px}
+button{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:10px;padding:7px 14px;cursor:pointer;transition:transform .08s,background .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--a)}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.on{background:var(--a);color:var(--on);border-color:var(--a);font-weight:600}
+.card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:20px;box-shadow:var(--sh)}
+.meta-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--m);margin-bottom:10px}
+.badge{background:var(--a-soft);color:var(--a);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.pts{background:var(--sub);border:1px solid var(--l);color:var(--t);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.prog{height:6px;background:var(--l);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.prog > div{height:100%;background:var(--a);transition:width .25s ease}
+.q-text{font-size:18.5px;font-weight:700;margin:8px 0 14px;line-height:1.75}
+.op{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;margin:8px 0;padding:10px 14px;border-radius:12px}
+button.ok{border:2px solid var(--ok);background:var(--ok-bg);font-weight:600}
+button.no{border:2px solid var(--no);background:var(--no-bg)}
+button.mid{border:2px solid var(--mid);background:var(--mid-bg);font-weight:600}
+.answer-box{margin-top:14px;padding:14px 16px;background:var(--sub);border-right:4px solid var(--a);border-radius:10px;font-size:16px;line-height:1.85}
+.answer-box.warn{border-right-color:var(--mid)}
+.grade-box{margin-top:14px;padding:12px;background:var(--a-soft);border-radius:12px;text-align:center}
+.grade-title{font-size:14px;font-weight:600;color:var(--a);margin:0 0 8px}
+.grade-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.grade-btns button{flex:1;min-width:110px;font-size:14.5px;padding:8px 10px}
+.flash{min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none;padding:24px 20px}
+.flash .face-label{font-size:13px;color:var(--a);font-weight:600;margin-bottom:10px}
+.flash .face-text{font-size:18.5px;line-height:1.85;margin:6px 0}
+.flash .hint{font-size:13px;color:var(--m);margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.row > button{flex:1;min-width:96px}
+.filter-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.filter-row button{font-size:13.5px;padding:4px 12px}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.score-tile{background:var(--sub);border:1px solid var(--l);border-radius:12px;padding:12px 8px;text-align:center}
+.score-tile strong{display:block;font-size:21px;color:var(--a)}
+.score-tile span{font-size:13px;color:var(--m)}
+.big-score{font-size:32px;font-weight:800;color:var(--a);margin:6px 0}
+.summary-list{text-align:right;margin-top:16px;border-top:1px solid var(--l);padding-top:12px;font-size:14.5px}
+.summary-item{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--l)}
+.summary-item:last-child{border-bottom:none}
+.pill-ok{color:var(--ok);font-weight:700;white-space:nowrap}
+.pill-mid{color:var(--mid);font-weight:700;white-space:nowrap}
+.pill-no{color:var(--no);font-weight:700;white-space:nowrap}
+.reveal-btn{width:100%;background:var(--a);color:var(--on);border-color:var(--a);font-weight:600;padding:10px 14px}
+.footer-note{text-align:center;font-size:12.5px;color:var(--m);margin-top:18px}
+@media(max-width:480px){.score-grid{grid-template-columns:1fr}.q-text{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>مراجعة فقه المعاملات</h1>
+    <p class="subtitle">اختبارات تفاعلية شاملة بالدرجات + بطاقات استذكار</p>
+  </header>
+  <nav id="nav"></nav>
+  <div id="app"></div>
+  <p class="footer-note">يتم حفظ تقدمك تلقائياً على هذا الجهاز أثناء المراجعة · <a href="fiqh-review.pdf" style="color:var(--a);text-decoration:none;font-weight:600" download>تحميل نسخة PDF</a></p>
+</main>
+<script>
+const T=(q,v,w)=>({type:'tf',q,o:['صواب','خطأ'],a:v?0:1,pts:1,w});
+const M=(q,o,a,w)=>({type:'mcq',q,o:o.split('|'),a,pts:1,w});
+const O=(q,w,pts=2)=>({type:'open',q,w,pts});
+
+const quizzes=[
+  ['البيع',[
+    O('عرّفي الثمن لغة واصطلاحاً','لغة: العوض المأخوذ عند التراضي.\nاصطلاحاً: اسم لما تثبت في الذمة ولا يتعين بالتعيين في عقود البيع.',2),
+    O('عرّفي بيع الجزاف لغة واصطلاحاً','لغة: ما لا يُعلم كيله أو وزنه.\nاصطلاحاً: بيع ما يكال أو يوزن أو يعد جملة بالظن والتقدير دون كيل ولا وزن ولا عد تفصيلي.',2),
+    O('عدّدي ثلاثة من شروط المبيع','• أن يكون مالاً متقوماً طاهراً.\n• أن يكون موجوداً ومؤكد الوجود عند العقد.\n• أن يكون مقدور التسليم ومعلوماً للمتعاقدين نافياً للجهالة والغرر.',2),
+    O('عدّدي ثلاثة من شروط بيع الجزاف','• أن يكون المبيع مرئياً للمتعاقدين وقت العقد.\n• أن يكون مما يعسر تقديره بالكيل أو الوزن أو العد.\n• الجهل بقدره تفصيلاً لدى البائع والمشتري.',2),
+    T('يجوز بيع الثمار قبل بدو صلاحها مطلقاً ويجب على المشتري القطع في الحال عند الحنفية وابن القاسم من المالكية.',0,'لا يجوز مطلقاً بل بشرط القطع فوراً. يُمنع باتفاق إذا اشترط التبقية للغرر والنهي النبوي، ويجوز بشرط القطع عند الحنفية وابن القاسم.'),
+    T('يصح بيع ثوب من أربعة أثواب إذا ذكر خيار التعيين عند الحنفية.',0,'الجهالة الشديدة تفسد العقد، وخيار التعيين عندهم يصح في ثلاثة أشياء كحد أقصى.'),
+    T('إذا تعددت النقود في البلد ورواجها سواء ولم يبين نوع النقد، صح البيع وانصرف إلى أقلها قيمة.',0,'لا يصح بالاتفاق حتى تتحدد النقود نوعاً وصفةً وقيمةً نفياً للجهالة المفضية للمنازعة.'),
+    T('يصح البيع بالثمن المعدود جزافاً بالمشاهدة عند المالكية كما يصح عند الجمهور.',0,'يمنعه المالكية لأنه غرر ومخالف لعادة التعامل بالنقد.'),
+    M('ذهب إلى عدم جواز بيع الحب المغيب في سنبله كالحنطة والبقول:','الجمهور|المالكية|الظاهرية|الحنفية',2,'الظاهرية يشترطون انكشاف المبيع ورؤيته، ويجيزه الجمهور لأن القشر حفظ له من جنسه.'),
+    M('بيع الزروع ذات البطون المتلاحقة ببدو صلاح أغلبها يجوز عند:','ظاهر الرواية|الشافعية|الحنابلة|المالكية وابن تيمية وابن القيم',3,'لحاجة الناس ودفعاً للحرج وتيسيراً على المزارعين والتجار.'),
+    M('بيع العين الغائبة التي لم تسبق رؤيتها لا يجوز مطلقاً وُصفت أم لا عند:','الحنفية|الشافعي في الجديد|المالكية|الحنابلة',1,'الرؤية شرط عنده والوصف لا يغني عنها.'),
+    M('إذا دفع البنك الثمن للتاجر واستوفاه من المشتري بزيادة، فالمعاملة:','جائزة|مكروهة|محرمة لأنها ربا|موقوفة',2,'تحولت إلى قرض جرّ نفعاً.'),
+    O('حكم بيع البر في سنبله والبقول في قشورها مع الدليل','يجوز عند الجمهور ويمنعه الظاهرية.\nلحديث جابر، ولأنه مستور بحائل من جنسه لحفظه كقشر البيض والرمان.',2),
+    O('حكم البيع بالتقسيط مع زيادة الثمن مقابل الأجل','جائز باتفاق المذاهب الأربعة؛ لإجماع الأمة على جواز بيع النسيئة، ولأن للأجل حصة من الثمن.',2),
+    O('حكم بيع الروث كسماد للأرض','يجوز عند أبي حنيفة وقول للمالكية لجواز الانتفاع به، ويمنعه الشافعية والحنابلة لنجاسته.',2),
+    O('حكم بيع النحل في خليته','يجوز عند الجمهور للقدرة على تسليمه والانتفاع بإنتاجه، ويمنعه أبو حنيفة وأبو يوسف لأنه لا ينتفع بذاته.',2)
+  ]],
+  ['الإجارة',[
+    O('عرّفي الإجارة، واذكري دليلين لمشروعيتها، وردّي على منكريها','لغة: اسم للأجرة وتطلق على العوض.\nشرعاً: تمليك منفعة معلومة بعوض معلوم مدة معلومة.\nالكتاب: ﴿قَالَتْ إِحْدَاهُمَا يَا أَبَتِ اسْتَأْجِرْهُ إِنَّ خَيْرَ مَنِ اسْتَأْجَرْتَ الْقَوِيُّ الْأَمِينُ﴾.\nالسنة: «مَنْ اسْتَأْجَرَ أَجِيرًا فَلْيُعْلِمْهُ أَجْرَهُ».\nالرد على المنكرين (كالأصم والحسن البصري): المنافع وإن كانت معدومة حال العقد فإنها تصبح معلومة بالتمكين وتسليم العين واستيفائها شيئاً فشيئاً.',2),
+    O('أسباب انتهاء الإجارة، والتزامات المؤجر','الأسباب: الإقالة بالتراضي، هلاك العين بالكامل، انقضاء المدة، الفسخ للحيلولة دون الانتفاع.\nالالتزامات: تسليم العين وتمكين المستأجر من الانتفاع، صيانة الأصول الأساسية، ضمان العيوب الخفية المانعة من الاستيفاء، عدم التعرض للمستأجر خلال المدة.',2),
+    T('لا يصح عقد الإجارة إذا كانت المدة مجهولة.',1,'معلومية المدة شرط لتحديد المنفعة ومنع المنازعة.'),
+    T('تصح الإجارة ولو لمدة طويلة لعدم وجود حد أقصى في الشرع.',1,'لم يرد نص يحدد حداً أقصى، فيرجع لاتفاق المتعاقدين والعرف.'),
+    T('يضمن المستأجر العين المؤجرة مطلقاً.',0,'يده يد أمانة فلا يضمن إلا بالتقصير أو التعدي.'),
+    M('إذا لم يتوافر الرضا في عقد الإجارة يكون العقد:','باطلاً|مندوباً|مكروهاً|جائزاً',0,'التراضي ركن، لقوله تعالى: ﴿إِلَّا أَن تَكُونَ تِجَارَةً عَن تَرَاضٍ مِّنكُمْ﴾.'),
+    M('ينفسخ عقد الإجارة بموت أحد المتعاقدين عند:','الجمهور|الشافعية|الحنفية|المالكية',2,'المنافع عندهم لا تنتقل للورثة، والجمهور يقرون انتقال العقد إليهم.'),
+    O('حكم الإجارة على المعاصي','باطلة ومحرمة بالاتفاق؛ «المعصية لا تُباح بالعقد ولا يملك بها أجر».',2),
+    O('حكم الاستئجار لتعليم القرآن والأذان','يجيزه الشافعية والمالكية ومتأخرو الحنفية للحاجة ولحديث «إن أحق ما أخذتم عليه أجراً كتاب الله»، ويمنعه الحنفية في أصل المذهب ورواية عن أحمد تعظيماً للطاعة.',2)
+  ]],
+  ['الرهن',[
+    O('خريطة ذهنية: أركان الرهن عند الجمهور وشروط كل ركن','① العاقدان: البلوغ، العقل، الأهلية، الرضا.\n② المرهون: موجود وقت العقد، مال متقوم مباح، مقدور التسليم، معلوم.\n③ المرهون به: دين ثابت في الذمة، معلوم قدراً ونوعاً وصفة.\n④ الصيغة: إيجاب وقبول متوافقان في المجلس.',2),
+    T('نفقة الرهن ومؤونته على المرتهن.',0,'على الراهن لحديث «له غنمه وعليه غرمه»، وعند الحنفية أجرة الحفظ فقط على المرتهن.'),
+    T('يصح رهن الصبي المميز المأذون له عند الشافعية والحنفية.',0,'يصح عند الحنفية فقط، ويمنعه الشافعية لاشتراط كمال الأهلية.'),
+    T('يصح الرهن قبل نشوء الدين عند الشافعية والحنابلة.',0,'لا يصح عندهم لعدم وجود الحق الموثق به، ويصح عند الحنفية والمالكية.'),
+    T('إذا هلك المرهون في يد المرتهن سقط من الدين بقدر قيمته عند الحنفية.',1,'يده عندهم يد استيفاء وضمان بقدر الدين، وعند الجمهور يد أمانة.'),
+    M('لا يشترط استدامة قبض المرهون عند:','الحنفية|المالكية|الشافعية|الحنابلة',2,'القبض عندهم شرط لزوم ابتداءً لا استدامة.'),
+    M('قصر الرهن على حالة السفر فقط قول:','الجمهور|مجاهد والظاهرية|الحنفية|المالكية',1,'أخذاً بظاهر ﴿وَإِن كُنتُمْ عَلَىٰ سَفَرٍ﴾، والجمهور حملوه على الغالب ولرهن النبي ﷺ في الحضر.'),
+    O('حكم رهن الجزء المشاع','يصح عند الجمهور لأن ما جاز بيعه جاز رهنه، ولا يجوز عند الحنفية لعدم إمكان القبض التام.',2),
+    O('حكم انتفاع المرتهن بالمرهون في دين القرض','حرام بالاتفاق؛ كل قرض جر نفعاً فهو ربا.',2)
+  ]],
+  ['المجمع',[
+    T('يد المرتهن يد أمانة مطلقاً عند الحنفية والجمهور.',0,'أمانة عند الجمهور، وعند الحنفية أمانة واستيفاء بقدر الدين.'),
+    T('يجوز بيع الثمار قبل بدو صلاحها مطلقاً بشرط القطع في الحال.',0,'تمنع باتفاق عند شرط التبقية، وتجوز بشرط القطع عند بعض الفقهاء كالحنفية وابن القاسم.'),
+    T('لا يصح عقد الإجارة إذا كانت المدة مجهولة.',1,'معلومية المدة شرط لمنع الجهالة والمنازعة.'),
+    T('نفقة الرهن ومؤونته على المرتهن.',0,'على الراهن لحديث «له غنمه وعليه غرمه».'),
+    M('بيع الثمن المعدود جزافاً بالمشاهدة لا يصح عند:','الجمهور|المالكية|الحنفية',1,''),
+    M('يجوز للمرتهن الانتفاع بالحيوان المرهون إذا كان الدين عن بيع بشروط عند:','الشافعية|المالكية|الحنابلة',2,'⚠ راجعي هذا السؤال: المعروف أن هذا التفصيل (دين البيع بشروط) قول المالكية، أما الحنابلة فيجيزون الركوب والحلب بقدر النفقة.'),
+    M('إذا انعدم الرضا في الإجارة فالحكم:','باطل|مكروه|موقوف',0,'')
+  ]]
+];
+
+const cards = String.raw`تعريف الثمن~لغة: العوض المأخوذ عند التراضي.\nاصطلاحاً: اسم لما تثبت في الذمة ولا يتعين بالتعيين في عقود البيع.
+تعريف بيع الجزاف~لغة: ما لا يعلم كيله أو وزنه.\nاصطلاحاً: بيع ما يكال أو يوزن أو يعد جملة بالظن والتقدير دون كيل ولا وزن ولا عد تفصيلي.
+تعريف بيع الصرف~لغة: الزيادة والنقل والرد.\nاصطلاحاً: بيع الثمن بالثمن (النقد بالنقد ذهباً وفضة أو ما يقوم مقامهما) بجنسه أو بغير جنسه.
+الإيجاب والقبول عند الجمهور~الإيجاب: ما صدر أولاً دالاً على إنشاء العقد.\nالقبول: ما صدر ثانياً موافقاً للإيجاب ومتمماً للعقد.
+تعريف الإجارة~لغة: الأجر والعوض.\nاصطلاحاً: عقد على تمليك منفعة معلومة مباحة بعوض معلوم مدة معلومة.
+تعريف الحجر~لغة: المنع والتضييق.\nاصطلاحاً: منع شخص معين من التصرفات المالية بنص الشرع حماية لماله أو لحق غيره.
+تعريف الرهن~لغة: الثبوت والدوام والحبس.\nاصطلاحاً: جعل عين مالية وثيقة بدين يُستوفى منها أو من ثمنها عند تعذر السداد.
+شروط المبيع المتفق عليها~1. مال متقوم طاهر العين\n2. موجود ومؤكد الوجود\n3. مقدور التسليم\n4. معلوم للمتعاقدين نافياً للجهالة والغرر
+شروط صحة بيع الجزاف الستة~1. رؤية المبيع وقت العقد\n2. الجهل بقدره تفصيلاً\n3. تعسر الكيل أو الوزن أو العد\n4. استواء الأرض\n5. تقديره بالظن\n6. جهل المتعاقدين
+حكم بيع الروث كسماد~يجوزه أبو حنيفة وقول للمالكية للانتفاع، ويمنعه الشافعية والحنابلة لنجاسته.
+حكم بيع الثمار قبل بدو صلاحها~يمنع باتفاق إذا اشترط المشتري التبقية للغرر، ويجوز بشرط القطع فوراً عند الحنفية وابن القاسم.
+حكم بيع البر في سنبله والبقول في قشورها~يجوز عند الجمهور (الحنفية والمالكية والحنابلة) لأنه مستور بحائل من جنسه، ويمنعه الظاهرية.
+حكم التقسيط مع زيادة الثمن~جائز باتفاق الأئمة الأربعة وجمهور العلماء؛ لأن للأجل حصة من الثمن.
+أدلة مشروعية الإجارة~القرآن: ﴿قَالَتْ إِحْدَاهُمَا يَا أَبَتِ اسْتَأْجِرْهُ﴾\nالسنة: «مَنْ اسْتَأْجَرَ أَجِيرًا فَلْيُعْلِمْهُ أَجْرَهُ»\nوإجماع الصحابة والتابعين.
+الإجارة إذا كانت المدة مجهولة~عقد فاسد/باطل باتفاق؛ لأن جهالة المدة تؤدي إلى جهالة المنفعة والنزاع.
+الإجارة على المعاصي~باطلة ومحرمة بالاتفاق؛ «المعصية لا تُباح بالعقد ولا يملك بها أجر».
+الأجرة على تعليم القرآن والأذان~يمنعه الحنفية في أصل المذهب والإمام أحمد تعظيماً للطاعة، ويجيزه المالكية والشافعية ومتأخرو الحنفية للحاجة.
+انتهاء الإجارة بموت أحد المتعاقدين~ينفسخ عند الحنفية، ويرى الجمهور بقاء العقد وانتقاله للورثة وهو الراجح.
+أسباب الحجر المتفق عليها~1. الصغر\n2. الجنون وفرط الغفلة\n3. السفه والتبذير
+انفكاك الحجر عن الصبي~بالبلوغ وإيناس الرشد معاً؛ ﴿فَإِنْ آنَسْتُم مِّنْهُمْ رُشْدًا فَادْفَعُوا إِلَيْهِمْ أَمْوَالَهُمْ﴾.
+أركان الرهن عند الجمهور~1. الصيغة\n2. العاقدان\n3. المرهون (العين)\n4. المرهون به (الدين)
+الفرق بين الرهن والكفالة~الرهن يقع على الأعيان والأموال لحبسها واستيفاء الدين منها، والكفالة تقع على الذمة والنفس بضم ذمة الكفيل للأصيل.
+مشروعية الرهن في الحضر~جائز باتفاق الأئمة الأربعة؛ لرهن النبي ﷺ درعه عند يهودي بالمدينة.
+استدامة القبض في الرهن~يشترط الجمهور استمرار القبض حتى الوفاء، ويرى الشافعية أنه شرط لزوم ابتداءً لا استدامة.
+رهن الجزء المشاع~يصح عند الجمهور لأن ما جاز بيعه جاز رهنه، ويمنعه الحنفية لاشتراط القبض التام.
+انتفاع المرتهن بالمرهون في القرض~حرام باتفاق الفقهاء؛ «كل قرض جَرَّ نفعاً فهو ربا».
+ضمان هلاك العين المرهونة~عند الجمهور يد أمانة فلا يضمن إلا بالتعدي أو التفريط، وعند الحنفية يد استيفاء وضمان بقدر الدين.
+نفقة العين المرهونة~على الراهن لحديث «له غنمه وعليه غرمه»، وعلى المرتهن أجرة الحفظ فقط عند الحنفية.`.split('\n').map((l,id)=>{const [front,back]=l.split('~');return {id,front,back};});
+
+const STORE='fiqh_review_v2';
+let state={tab:0,pos:0,answers:{},revealed:{},cardIdx:0,flipped:false,cardFilter:'all',cardStatus:{},deckOrder:cards.map(c=>c.id)};
+try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved&&saved.answers)state={...state,...saved};}catch{}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state));}catch{}};
+const $=id=>document.getElementById(id);
+const br=s=>String(s||'').replace(/\\n|\n/g,'<br>');
+const keyOf=(t,i)=>`${t}:${i}`;
+
+function quizTotals(t){
+  const Q=quizzes[t][1];
+  let objMax=0,objGot=0,openMax=0,openGot=0,answered=0;
+  Q.forEach((q,i)=>{
+    const k=keyOf(t,i),a=state.answers[k];
+    if(q.type==='open'){
+      openMax+=q.pts;
+      if(a!==undefined){openGot+=a;answered++;}
+    }else{
+      objMax+=q.pts;
+      if(a!==undefined){if(a===q.a)objGot+=q.pts;answered++;}
+    }
+  });
+  return {objMax,objGot,openMax,openGot,max:objMax+openMax,got:objGot+openGot,answered,count:Q.length};
+}
+
+function go(t){state.tab=t;state.pos=0;state.flipped=false;save();draw();}
+function move(d){
+  if(state.tab<4){
+    const n=quizzes[state.tab][1].length;
+    state.pos=Math.max(0,Math.min(n,state.pos+d));
+  }else{
+    const list=visibleCards();
+    if(!list.length)return;
+    state.cardIdx=(state.cardIdx+d+list.length)%list.length;
+    state.flipped=false;
+  }
+  save();draw();
+}
+function choose(k){
+  const idx=keyOf(state.tab,state.pos);
+  if(state.answers[idx]!==undefined)return;
+  state.answers[idx]=k;
+  save();draw();
+}
+function revealOpen(){
+  state.revealed[keyOf(state.tab,state.pos)]=true;
+  save();draw();
+}
+function gradeOpen(pts){
+  state.answers[keyOf(state.tab,state.pos)]=pts;
+  save();draw();
+}
+function resetQuiz(t){
+  quizzes[t][1].forEach((_,i)=>{
+    const k=keyOf(t,i);
+    delete state.answers[k];
+    delete state.revealed[k];
+  });
+  state.pos=0;
+  save();draw();
+}
+function visibleCards(){
+  const ordered=state.deckOrder.map(id=>cards[id]).filter(Boolean);
+  if(state.cardFilter==='known')return ordered.filter(c=>state.cardStatus[c.id]==='known');
+  if(state.cardFilter==='review')return ordered.filter(c=>state.cardStatus[c.id]!=='known');
+  return ordered;
+}
+function setCardFilter(f){state.cardFilter=f;state.cardIdx=0;state.flipped=false;save();draw();}
+function markCard(id,status){state.cardStatus[id]=status;state.flipped=false;const list=visibleCards();if(list.length)state.cardIdx=(state.cardIdx+(state.cardFilter==='all'?1:0))%list.length;save();draw();}
+function shuffleCards(){
+  const arr=[...state.deckOrder];
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  state.deckOrder=arr;state.cardIdx=0;state.flipped=false;save();draw();
+}
+function resetCards(){state.cardStatus={};state.cardFilter='all';state.cardIdx=0;state.flipped=false;save();draw();}
+
+function draw(){
+  $('nav').innerHTML=[...quizzes.map(q=>q[0]),'بطاقات الاستذكار'].map((n,k)=>`<button class="${k===state.tab?'on':''}" onclick="go(${k})">${n}</button>`).join('');
+  let h='';
+  if(state.tab===4){
+    const knownCount=cards.filter(c=>state.cardStatus[c.id]==='known').length;
+    const list=visibleCards();
+    if(state.cardIdx>=list.length)state.cardIdx=0;
+    h+=`<div class="filter-row">
+      <button class="${state.cardFilter==='all'?'on':''}" onclick="setCardFilter('all')">الكل (${cards.length})</button>
+      <button class="${state.cardFilter==='review'?'on':''}" onclick="setCardFilter('review')">تحتاج مراجعة (${cards.length-knownCount})</button>
+      <button class="${state.cardFilter==='known'?'on':''}" onclick="setCardFilter('known')">متقنة (${knownCount})</button>
+    </div>`;
+    if(!list.length){
+      h+=`<div class="card" style="text-align:center"><p>لا توجد بطاقات في هذا التصنيف حالياً 🎉</p><button onclick="setCardFilter('all')">عرض كل البطاقات</button></div>`;
+    }else{
+      const c=list[state.cardIdx];
+      const st=state.cardStatus[c.id];
+      h+=`<div class="card flash" onclick="state.flipped=!state.flipped;save();draw()">
+        <div class="face-label">${state.flipped?'الإجابة':'السؤال'} — بطاقة ${state.cardIdx+1} من ${list.length}${st==='known'?' · متقنة ✓':''}</div>
+        <div class="face-text">${br(state.flipped?c.back:c.front)}</div>
+        <div class="hint">${state.flipped?'اضغطي للعودة للسؤال':'اضغطي لقلب البطاقة وإظهار الإجابة'}</div>
+      </div>
+      <div class="row">
+        <button onclick="markCard(${c.id},'review')" class="${st==='review'?'mid':''}">أحتاج مراجعة ↻</button>
+        <button onclick="markCard(${c.id},'known')" class="${st==='known'?'ok':''}">أتقنتها ✓</button>
+      </div>
+      <div class="row">
+        <button onclick="move(-1)">السابق</button>
+        <button onclick="shuffleCards()">خلط البطاقات</button>
+        <button onclick="move(1)">التالي</button>
+      </div>
+      <div class="row"><button onclick="resetCards()" style="font-size:13.5px">إعادة تعيين علامات الإتقان</button></div>`;
+    }
+  }else{
+    const Q=quizzes[state.tab][1],tot=quizTotals(state.tab);
+    const pct=tot.count?Math.round((tot.answered/tot.count)*100):0;
+    if(state.pos>=Q.length){
+      const gradePct=tot.max?Math.round((tot.got/tot.max)*100):0;
+      const msg=gradePct>=90?'ممتاز جداً! إتقان رائع':gradePct>=75?'أداء جيد جداً، استمري':gradePct>=50?'بداية موفقة، راجعي الأسئلة الناقصة':'تحتاجين مراجعة سريعة للبطاقات ثم المحاولة مجدداً';
+      h+=`<div class="card" style="text-align:center">
+        <div class="badge">${quizzes[state.tab][0]} — النتيجة النهائية</div>
+        <div class="big-score">${tot.got} / ${tot.max}</div>
+        <p style="margin:0;color:var(--m)">النسبة: <b>${gradePct}%</b> · ${msg}</p>
+        <div class="score-grid">
+          <div class="score-tile"><strong>${tot.objGot} / ${tot.objMax}</strong><span>اختياري وصواب/خطأ</span></div>
+          <div class="score-tile"><strong>${tot.openGot} / ${tot.openMax}</strong><span>الأسئلة العادية (المقالية)</span></div>
+          <div class="score-tile"><strong>${tot.answered} / ${tot.count}</strong><span>أسئلة مُجابة</span></div>
+        </div>
+        <div class="row">
+          <button onclick="state.pos=0;save();draw()">مراجعة الأسئلة</button>
+          <button class="on" onclick="resetQuiz(${state.tab})">إعادة الاختبار</button>
+        </div>
+        <div class="summary-list">
+          ${Q.map((q,i)=>{
+            const a=state.answers[keyOf(state.tab,i)];
+            const got=a===undefined?null:(q.type==='open'?a:(a===q.a?q.pts:0));
+            const cls=got===null?'pill-mid':got===q.pts?'pill-ok':got>0?'pill-mid':'pill-no';
+            const lbl=got===null?'غير مُجاب':`${got} / ${q.pts}`;
+            return `<div class="summary-item"><span style="cursor:pointer" onclick="state.pos=${i};save();draw()">${i+1}. ${q.q.length>46?q.q.slice(0,46)+'…':q.q}</span><span class="${cls}">${lbl}</span></div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }else{
+      const q=Q[state.pos],k=keyOf(state.tab,state.pos),a=state.answers[k],rev=!!state.revealed[k];
+      const typeLabel=q.type==='tf'?'صواب / خطأ':q.type==='mcq'?'اختيار من متعدد':'سؤال عادي (مقالي)';
+      h+=`<div class="card">
+        <div class="meta-bar">
+          <span>سؤال ${state.pos+1} من ${Q.length} · <span class="badge">${typeLabel}</span></span>
+          <span class="pts">الدرجة: ${a===undefined?'—':(q.type==='open'?a:(a===q.a?q.pts:0))} / ${q.pts}</span>
+        </div>
+        <div class="meta-bar" style="margin-top:-4px;margin-bottom:6px;font-size:13px">
+          <span>مجموعك الحالي: <b>${tot.got}</b> من <b>${tot.max}</b></span>
+          <span>أُجيب: ${tot.answered} من ${tot.count}</span>
+        </div>
+        <div class="prog"><div style="width:${pct}%"></div></div>
+        <p class="q-text">${q.q}</p>`;
+      if(q.type==='open'){
+        if(!rev&&a===undefined){
+          h+=`<button class="reveal-btn" onclick="revealOpen()">إظهار الإجابة النموذجية وتقييم نفسك</button>`;
+        }else{
+          h+=`<div class="answer-box"><b>الإجابة النموذجية:</b><br>${br(q.w)}</div>
+          <div class="grade-box">
+            <p class="grade-title">قيّمي إجابتك واحصلي على درجتك (من ${q.pts}):</p>
+            <div class="grade-btns">
+              <button class="${a===q.pts?'ok':''}" onclick="gradeOpen(${q.pts})">إجابة كاملة (${q.pts}/${q.pts})</button>
+              <button class="${a===1?'mid':''}" onclick="gradeOpen(1)">نصف الإجابة (1/${q.pts})</button>
+              <button class="${a===0?'no':''}" onclick="gradeOpen(0)">تحتاج مراجعة (0/${q.pts})</button>
+            </div>
+          </div>`;
+        }
+      }else{
+        h+=q.o.map((o,idx)=>`<button class="op ${a===undefined?'':idx===q.a?'ok':idx===a?'no':''}" onclick="choose(${idx})"><span>${o}</span><span>${a===undefined?'':idx===q.a?'✓':idx===a?'✗':''}</span></button>`).join('');
+        if(a!==undefined&&q.w){
+          const isWarn=q.w.includes('⚠');
+          h+=`<div class="answer-box ${isWarn?'warn':''}">${br(q.w)}</div>`;
+        }
+      }
+      h+=`</div>
+      <div class="row">
+        <button onclick="move(-1)" ${state.pos?'':'disabled'}>السابق</button>
+        <button onclick="state.pos=${Q.length};save();draw()">عرض النتيجة</button>
+        <button class="on" onclick="move(1)">${state.pos===Q.length-1?'إنهاء الاختبار':'التالي'}</button>
+      </div>`;
+    }
+  }
+  $('app').innerHTML=h;
+}
+draw();
+</script>
+</body>
+</html>
